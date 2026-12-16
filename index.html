@@ -6,15 +6,21 @@
 <title>Xamplore - You've Been Caught!</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes">
 
+<!-- Tailwind -->
 <script src="https://cdn.tailwindcss.com"></script>
+
+<!-- Lucide -->
 <script src="https://unpkg.com/lucide@latest"></script>
+
+<!-- Fonts -->
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
 
 <style>
+
 * {
-    box-sizing: border-box;
     user-select: none;
     -webkit-user-select: none;
+    box-sizing: border-box;
 }
 
 body {
@@ -26,14 +32,16 @@ body {
     font-family: 'Montserrat', sans-serif;
 }
 
+/* ORIGINAL GREEN GLOW ANIMATION - UNCHANGED */
+
 @keyframes gradient-pulse {
     0%, 100% {
+        background: radial-gradient(circle, rgba(16, 185, 129, 0.3) 0%, rgba(5, 150, 105, 0.2) 40%, transparent 70%);
         transform: scale(1);
-        opacity: .65;
     }
     50% {
-        transform: scale(1.08);
-        opacity: 1;
+        background: radial-gradient(circle, rgba(16, 185, 129, 0.4) 0%, rgba(5, 150, 105, 0.3) 40%, transparent 70%);
+        transform: scale(1.05);
     }
 }
 
@@ -48,32 +56,15 @@ body {
     }
 }
 
-@keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-9px); }
-}
-
-@keyframes pop {
-    0% { transform: scale(.7); }
-    70% { transform: scale(1.15); }
-    100% { transform: scale(1); }
-}
-
 .animate-gradient-pulse {
     animation: gradient-pulse 3s ease-in-out infinite;
 }
 
 .fade-in {
-    animation: fadeIn .6s ease-out;
+    animation: fadeIn 0.6s ease-out;
 }
 
-.floating {
-    animation: float 3s ease-in-out infinite;
-}
-
-.pop {
-    animation: pop .25s ease-out;
-}
+/* Scrollbar */
 
 ::-webkit-scrollbar {
     width: 8px;
@@ -88,72 +79,135 @@ body {
     border-radius: 4px;
 }
 
-/* Game */
+/* GAME STYLES */
 
-.game-arena {
-    position: relative;
-    height: 310px;
-    overflow: hidden;
-    border-radius: 20px;
-    background:
-        radial-gradient(circle at 20% 30%, rgba(16,185,129,.10), transparent 30%),
-        radial-gradient(circle at 80% 70%, rgba(16,185,129,.12), transparent 30%),
-        #f0fdf4;
-    border: 2px dashed #a7f3d0;
-    touch-action: manipulation;
-}
-
-.game-target {
-    position: absolute;
-    width: 65px;
-    height: 65px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 38px;
-    border-radius: 50%;
-    background: white;
-    border: 3px solid #10b981;
-    box-shadow: 0 5px 20px rgba(5,150,105,.25);
-    cursor: pointer;
-    transition: left .16s ease, top .16s ease;
-    z-index: 5;
-    touch-action: manipulation;
-}
-
-.game-target:active {
-    transform: scale(.85);
-}
-
-.game-target.hidden-target {
-    display: none;
-}
-
-.stat-card {
+.game-panel {
     background: white;
     border: 1px solid #d1fae5;
-    border-radius: 14px;
-    padding: 14px;
+    border-radius: 24px;
+    box-shadow: 0 15px 45px rgba(5, 150, 105, 0.08);
 }
 
-.game-button {
+.game-arena {
+    background:
+        radial-gradient(circle at 10% 20%, rgba(16,185,129,.08), transparent 30%),
+        radial-gradient(circle at 90% 80%, rgba(16,185,129,.08), transparent 30%),
+        #f8fffb;
+    border: 1px solid #d1fae5;
+    border-radius: 18px;
+}
+
+.code-input {
+    letter-spacing: 12px;
+    text-align: center;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 30px;
+    border: 2px solid #a7f3d0;
+    outline: none;
+    transition: .2s;
+    background: white;
+    color: #047857;
+}
+
+.code-input:focus {
+    border-color: #059669;
+    box-shadow: 0 0 0 4px rgba(16,185,129,.12);
+}
+
+.code-input:disabled {
+    background: #f3f4f6;
+    cursor: not-allowed;
+}
+
+.game-btn {
     background: #059669;
     color: white;
-    padding: 13px 25px;
-    border-radius: 12px;
+    padding: 13px 24px;
+    border-radius: 11px;
     font-weight: 700;
     transition: .2s;
 }
 
-.game-button:hover {
+.game-btn:hover {
     background: #047857;
     transform: translateY(-2px);
 }
 
-.game-button:disabled {
-    opacity: .5;
+.game-btn:disabled {
+    opacity: .45;
     cursor: not-allowed;
     transform: none;
+}
+
+.secondary-btn {
+    background: white;
+    color: #047857;
+    border: 1px solid #a7f3d0;
+    padding: 12px 20px;
+    border-radius: 11px;
+    font-weight: 600;
+    transition: .2s;
+}
+
+.secondary-btn:hover {
+    background: #ecfdf5;
+}
+
+.stat-box {
+    background: #f0fdf4;
+    border: 1px solid #d1fae5;
+    border-radius: 13px;
+    padding: 13px 8px;
+}
+
+.history-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: white;
+    border: 1px solid #e5e7eb;
+    padding: 12px 15px;
+    border-radius: 12px;
+    animation: fadeIn .25s ease;
+}
+
+.history-code {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    letter-spacing: 5px;
+    color: #047857;
+    font-size: 17px;
+}
+
+.history-feedback {
+    font-size: 11px;
+    color: #6b7280;
+    text-align: right;
+}
+
+.progress-track {
+    width: 100%;
+    height: 7px;
+    background: #e5e7eb;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 100%;
+    background: #059669;
+    border-radius: 20px;
+    transition: width 1s linear;
+}
+
+@media(max-width: 480px) {
+    .code-input {
+        font-size: 25px;
+        letter-spacing: 8px;
+    }
 }
 
 </style>
@@ -161,39 +215,44 @@ body {
 
 <body class="bg-white text-gray-800 min-h-screen flex flex-col">
 
-<!-- Navigation -->
+<!-- NAVIGATION -->
 
 <nav class="border-b shadow-sm sticky top-0 bg-white z-40">
+
     <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
 
         <div class="flex items-center gap-2 brand text-xl md:text-2xl font-extrabold text-emerald-600">
+
             <i data-lucide="shield-alert"></i>
+
             Xamplore Security
 
             <span class="text-xs font-normal bg-red-100 text-red-700 px-2 py-1 rounded">
                 ALERT
             </span>
+
         </div>
 
     </div>
+
 </nav>
 
 
-<!-- Caught Section -->
+<!-- CAUGHT SECTION -->
 
-<section class="py-12 md:py-16 px-4 fade-in">
+<section class="py-12 md:py-20 px-4 fade-in">
 
     <div class="max-w-4xl mx-auto">
 
         <div class="text-center mb-12">
 
-            <!-- Xavi Mascot -->
+            <!-- ORIGINAL GREEN GLOW AND IMAGE -->
 
-            <div class="relative flex justify-center items-center mb-6 min-h-72 md:min-h-96">
+            <div class="relative flex justify-center items-center mb-8 min-h-96">
 
-                <div class="absolute w-72 h-72 md:w-96 md:h-96 rounded-full bg-emerald-100 animate-gradient-pulse"></div>
+                <div class="absolute w-80 h-80 md:w-96 md:h-96 rounded-full animate-gradient-pulse"></div>
 
-                <div class="relative z-10 floating">
+                <div class="relative z-10">
 
                     <img
                         src="xavi-caught.png"
@@ -207,39 +266,39 @@ body {
             </div>
 
 
-            <!-- Main Message -->
+            <!-- MAIN HEADING -->
 
-            <h1 class="text-4xl md:text-6xl font-bold mb-3 text-emerald-600">
+            <h1 class="text-4xl md:text-6xl font-bold mb-4 text-emerald-600">
                 You've Been Caught!
             </h1>
 
 
-            <!-- Roast Message -->
+            <!-- ROAST -->
 
             <div class="max-w-2xl mx-auto mb-8">
 
-                <p class="text-lg md:text-xl font-semibold text-gray-700">
-                    You thought Incognito Mode was an invisibility cloak?
+                <p class="text-lg md:text-xl font-bold text-gray-800 leading-relaxed">
+                    Congratulations. You've managed to turn an examination into a crime scene.
                 </p>
 
-                <p class="text-sm md:text-base text-gray-500 mt-2">
-                    Plot twist: Xavi has better observation skills than your entire search history.
+                <p class="text-sm md:text-base text-gray-500 mt-3 leading-relaxed">
+                    You had an entire syllabus, countless hours to prepare, and unlimited opportunities to learn. And somehow, your master plan was to get caught cheating. Even the calculator had higher expectations of you.
                 </p>
 
-                <p class="text-xs text-emerald-600 font-semibold mt-3">
-                    — Xavi, probably
+                <p class="text-xs text-emerald-600 font-bold mt-4 uppercase tracking-widest">
+                    Xavi was watching. You weren't exactly subtle.
                 </p>
 
             </div>
 
 
-            <!-- Malpractice Status -->
+            <!-- MALPRACTICE STATUS -->
 
             <div class="mb-8">
 
-                <div class="inline-flex items-center gap-3 bg-emerald-50 border border-emerald-200 px-6 py-3 rounded-full">
+                <div class="inline-flex items-center bg-emerald-50 border border-emerald-200 px-6 py-3 rounded-full">
 
-                    <p class="text-lg md:text-2xl font-semibold text-emerald-700">
+                    <p class="text-xl md:text-2xl font-semibold text-emerald-700">
                         Malpractice Detected
                     </p>
 
@@ -248,18 +307,24 @@ body {
             </div>
 
 
-            <!-- Information -->
+            <!-- GREEN MESSAGE -->
 
             <div class="bg-gradient-to-r from-emerald-50 to-emerald-100 p-6 rounded-2xl border border-emerald-200 max-w-xl mx-auto">
 
                 <p class="text-base md:text-lg text-emerald-700 mb-4">
+
                     <i data-lucide="alert-circle" class="inline w-5 h-5 mr-2"></i>
+
                     Academic integrity violation detected during examination.
+
                 </p>
 
                 <p class="text-base md:text-lg text-emerald-700">
+
                     <i data-lucide="lightbulb" class="inline w-5 h-5 mr-2"></i>
-                    Since you've got some time now, why not challenge yourself with a game?
+
+                    Since you've got time on your hands, try proving your intelligence with an actual challenge.
+
                 </p>
 
             </div>
@@ -267,65 +332,68 @@ body {
         </div>
 
 
-        <!-- GAME SECTION -->
+        <!-- CODEBREAKER GAME -->
 
-        <div class="bg-white border border-emerald-100 shadow-xl rounded-3xl p-5 md:p-8 mb-12">
+        <div class="game-panel p-5 md:p-8 mb-12">
 
-            <div class="text-center mb-6">
+            <!-- GAME HEADER -->
 
-                <div class="inline-flex items-center gap-2 text-emerald-600 bg-emerald-50 px-4 py-2 rounded-full text-xs font-bold mb-4">
+            <div class="text-center mb-7">
 
-                    <i data-lucide="gamepad-2" class="w-4 h-4"></i>
-                    XAMplore MINI GAME
+                <div class="inline-flex items-center gap-2 bg-emerald-50 text-emerald-700 px-4 py-2 rounded-full text-xs font-bold tracking-wide mb-4">
+
+                    <i data-lucide="terminal" class="w-4 h-4"></i>
+
+                    XAMPLORE CHALLENGE
 
                 </div>
 
                 <h2 class="text-2xl md:text-3xl font-bold text-gray-800">
-                    Xavi's Catch Challenge
+                    The Codebreaker
                 </h2>
 
                 <p class="text-sm text-gray-500 mt-2">
-                    Think you can catch Xavi? Prove it.
+                    Your answers are being judged. This time, by mathematics.
                 </p>
 
             </div>
 
 
-            <!-- Scoreboard -->
+            <!-- GAME STATS -->
 
-            <div class="grid grid-cols-3 gap-3 mb-5">
+            <div class="grid grid-cols-3 gap-3 mb-6">
 
-                <div class="stat-card text-center">
+                <div class="stat-box text-center">
 
-                    <p class="text-xs text-gray-400 font-semibold uppercase">
+                    <p class="text-xs text-gray-500 font-semibold uppercase tracking-wide">
                         Score
                     </p>
 
-                    <p id="score" class="text-2xl font-bold text-emerald-600">
+                    <p id="score" class="text-2xl font-bold text-emerald-700 mt-1">
                         0
                     </p>
 
                 </div>
 
-                <div class="stat-card text-center">
+                <div class="stat-box text-center">
 
-                    <p class="text-xs text-gray-400 font-semibold uppercase">
-                        Time
+                    <p class="text-xs text-gray-500 font-semibold uppercase tracking-wide">
+                        Time Left
                     </p>
 
-                    <p id="timer" class="text-2xl font-bold text-gray-800">
-                        30
+                    <p id="timer" class="text-2xl font-bold text-gray-800 mt-1">
+                        90
                     </p>
 
                 </div>
 
-                <div class="stat-card text-center">
+                <div class="stat-box text-center">
 
-                    <p class="text-xs text-gray-400 font-semibold uppercase">
-                        Best
+                    <p class="text-xs text-gray-500 font-semibold uppercase tracking-wide">
+                        Best Score
                     </p>
 
-                    <p id="best" class="text-2xl font-bold text-emerald-600">
+                    <p id="bestScore" class="text-2xl font-bold text-emerald-700 mt-1">
                         0
                     </p>
 
@@ -334,87 +402,241 @@ body {
             </div>
 
 
-            <!-- Game Arena -->
+            <!-- TIMER BAR -->
 
-            <div class="game-arena mb-5" id="arena">
+            <div class="progress-track mb-6">
 
-                <div id="gameMessage" class="absolute inset-0 flex flex-col items-center justify-center text-center p-5 z-10">
+                <div id="timerBar" class="progress-fill"></div>
 
-                    <div class="text-5xl mb-3">🦊</div>
+            </div>
 
-                    <h3 class="font-bold text-xl text-emerald-800">
-                        Ready to get caught?
+
+            <!-- GAME ARENA -->
+
+            <div class="game-arena p-5 md:p-8 text-center">
+
+                <div id="gameIntro">
+
+                    <div class="text-emerald-600 mb-4">
+
+                        <i data-lucide="lock-keyhole" class="w-14 h-14 mx-auto"></i>
+
+                    </div>
+
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">
+                        Crack the hidden code.
                     </h3>
 
-                    <p class="text-sm text-gray-500 mt-2">
-                        Hit Start Game and catch Xavi as many times as you can in 30 seconds!
+                    <p class="text-sm text-gray-500 max-w-md mx-auto leading-relaxed">
+                        A secret four-digit code has been generated. All digits are unique. You have eight attempts and 90 seconds to crack it.
+                    </p>
+
+                    <div class="bg-white border border-emerald-100 rounded-xl p-4 mt-6 max-w-md mx-auto text-left">
+
+                        <p class="text-sm font-bold text-gray-700 mb-3">
+                            How the clues work
+                        </p>
+
+                        <div class="space-y-3 text-xs text-gray-500">
+
+                            <div class="flex items-center gap-3">
+
+                                <span class="w-3 h-3 rounded-full bg-emerald-500 flex-shrink-0"></span>
+
+                                <span>
+                                    <strong class="text-emerald-700">Correct position:</strong>
+                                    A digit is correct and in its exact position.
+                                </span>
+
+                            </div>
+
+                            <div class="flex items-center gap-3">
+
+                                <span class="w-3 h-3 rounded-full bg-amber-400 flex-shrink-0"></span>
+
+                                <span>
+                                    <strong class="text-amber-700">Wrong position:</strong>
+                                    A digit exists in the code but is in the wrong position.
+                                </span>
+
+                            </div>
+
+                            <div class="flex items-center gap-3">
+
+                                <span class="w-3 h-3 rounded-full bg-gray-300 flex-shrink-0"></span>
+
+                                <span>
+                                    <strong class="text-gray-600">Not present:</strong>
+                                    The digit doesn't exist in the code.
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ACTIVE GAME -->
+
+                <div id="gameArea" class="hidden">
+
+                    <p class="text-xs text-gray-500 uppercase font-bold tracking-widest mb-2">
+                        Enter your four-digit guess
+                    </p>
+
+                    <div class="text-emerald-700 mb-5">
+
+                        <i data-lucide="binary" class="w-8 h-8 mx-auto"></i>
+
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+
+                        <input
+                            id="codeInput"
+                            type="text"
+                            inputmode="numeric"
+                            autocomplete="off"
+                            maxlength="4"
+                            placeholder="0000"
+                            class="code-input rounded-xl w-full sm:w-52 py-3 px-4"
+                            aria-label="Enter four digit code"
+                        >
+
+                        <button
+                            id="submitGuess"
+                            class="game-btn w-full sm:w-auto"
+                        >
+                            Submit Guess
+                        </button>
+
+                    </div>
+
+                    <p id="inputMessage" class="text-xs text-red-500 mt-3 min-h-5"></p>
+
+                    <div class="mt-5 text-sm text-gray-500">
+                        Attempts remaining:
+                        <strong id="attemptsLeft" class="text-emerald-700">8</strong>
+                    </div>
+
+                </div>
+
+
+                <!-- GAME OVER -->
+
+                <div id="gameResult" class="hidden">
+
+                    <div class="mb-4">
+
+                        <i id="resultIcon" data-lucide="check-circle-2" class="w-14 h-14 mx-auto text-emerald-600"></i>
+
+                    </div>
+
+                    <h3 id="resultTitle" class="text-2xl font-bold text-gray-800">
+                        Code Cracked!
+                    </h3>
+
+                    <p id="resultDescription" class="text-sm text-gray-500 mt-3">
+                        Well done.
+                    </p>
+
+                    <div class="bg-white border border-emerald-100 rounded-xl p-4 mt-5 inline-block">
+
+                        <p class="text-xs text-gray-400 uppercase font-bold">
+                            Secret Code
+                        </p>
+
+                        <p id="revealedCode" class="text-3xl font-extrabold tracking-widest text-emerald-700 mt-2">
+                            0000
+                        </p>
+
+                    </div>
+
+                    <p id="roundPoints" class="text-emerald-700 font-bold mt-5">
+                        +100 points
                     </p>
 
                 </div>
 
-                <button id="target" class="game-target hidden-target" aria-label="Catch Xavi">
-                    🦊
-                </button>
-
             </div>
 
 
-            <!-- Game Controls -->
+            <!-- ATTEMPT HISTORY -->
 
-            <div class="text-center">
+            <div class="mt-7">
 
-                <p id="gameStatus" class="text-sm text-gray-500 mb-4">
-                    Your challenge awaits.
-                </p>
+                <div class="flex justify-between items-center mb-3">
 
-                <button id="startBtn" class="game-button inline-flex items-center gap-2">
+                    <h3 class="text-sm font-bold text-gray-700">
+                        Attempt History
+                    </h3>
 
-                    <i data-lucide="play" class="w-4 h-4"></i>
-                    Start Game
+                    <span id="historyCount" class="text-xs text-gray-400">
+                        0 / 8 attempts
+                    </span>
 
-                </button>
+                </div>
 
-            </div>
+                <div id="history" class="space-y-2">
 
-
-            <!-- Instructions -->
-
-            <div class="mt-7 pt-5 border-t border-gray-100">
-
-                <h3 class="text-sm font-bold text-gray-700 mb-3">
-                    How to play
-                </h3>
-
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs text-gray-500">
-
-                    <div class="flex items-center gap-2">
-                        <span class="text-xl">👆</span>
-                        Click or tap Xavi.
-                    </div>
-
-                    <div class="flex items-center gap-2">
-                        <span class="text-xl">⚡</span>
-                        Catch him before he moves.
-                    </div>
-
-                    <div class="flex items-center gap-2">
-                        <span class="text-xl">🏆</span>
-                        Beat your high score.
+                    <div id="emptyHistory" class="text-center text-xs text-gray-400 py-5 border border-dashed border-gray-200 rounded-xl">
+                        Your guesses will appear here.
                     </div>
 
                 </div>
+
+            </div>
+
+
+            <!-- GAME CONTROLS -->
+
+            <div class="flex flex-col sm:flex-row justify-center gap-3 mt-7">
+
+                <button id="startGame" class="game-btn flex items-center justify-center gap-2">
+
+                    <i data-lucide="play" class="w-4 h-4"></i>
+
+                    Start Challenge
+
+                </button>
+
+                <button id="newGame" class="secondary-btn hidden items-center justify-center gap-2">
+
+                    <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+
+                    Play Again
+
+                </button>
+
+            </div>
+
+
+            <!-- GAME FOOTNOTE -->
+
+            <div class="mt-7 pt-5 border-t border-gray-100 text-center">
+
+                <p class="text-xs text-gray-400">
+                    Four digits. Eight attempts. Ninety seconds. No shortcuts.
+                </p>
+
+                <p class="text-xs text-emerald-600 font-semibold mt-2">
+                    Let's see whether you can actually crack something.
+                </p>
 
             </div>
 
         </div>
 
 
-        <!-- Closing Message -->
+        <!-- CLOSING MESSAGE -->
 
         <div class="text-center mb-4">
 
             <p class="text-gray-400 text-sm">
-                Remember, your next examination is a chance to do things the right way.
+                Remember, your next examination is another opportunity to do things the right way.
             </p>
 
             <p class="text-emerald-600 font-semibold text-sm mt-2">
@@ -428,13 +650,15 @@ body {
 </section>
 
 
-<!-- Footer -->
+<!-- FOOTER -->
 
 <footer class="mt-auto border-t bg-gray-50 py-6">
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         <div class="flex flex-col md:flex-row justify-between items-center">
+
+            <!-- COPYRIGHT -->
 
             <div class="mb-4 md:mb-0">
 
@@ -443,12 +667,15 @@ body {
                     <i data-lucide="copyright" class="w-4 h-4"></i>
 
                     <span id="currentYear">2024</span>
+
                     Xamplore Security - All Rights Reserved
 
                 </p>
 
             </div>
 
+
+            <!-- AUTHOR -->
 
             <div class="flex items-center gap-2">
 
@@ -464,12 +691,15 @@ body {
                 >
 
                     <i data-lucide="user" class="w-4 h-4"></i>
+
                     Ellen Iconoclust
 
                 </a>
 
             </div>
 
+
+            <!-- VERSION -->
 
             <div class="mt-4 md:mt-0">
 
@@ -490,7 +720,7 @@ body {
 </footer>
 
 
-<!-- GAME LOGIC -->
+<!-- JAVASCRIPT -->
 
 <script>
 
@@ -500,115 +730,158 @@ document.getElementById('currentYear').textContent =
     new Date().getFullYear();
 
 
-/* Game Elements */
-
-const arena = document.getElementById('arena');
-const target = document.getElementById('target');
+/* ==================================
+   CODEBREAKER GAME
+================================== */
 
 const scoreDisplay = document.getElementById('score');
 const timerDisplay = document.getElementById('timer');
-const bestDisplay = document.getElementById('best');
+const bestScoreDisplay = document.getElementById('bestScore');
 
-const startBtn = document.getElementById('startBtn');
-const gameMessage = document.getElementById('gameMessage');
-const gameStatus = document.getElementById('gameStatus');
+const timerBar = document.getElementById('timerBar');
+
+const gameIntro = document.getElementById('gameIntro');
+const gameArea = document.getElementById('gameArea');
+const gameResult = document.getElementById('gameResult');
+
+const codeInput = document.getElementById('codeInput');
+const submitGuess = document.getElementById('submitGuess');
+
+const attemptsLeft = document.getElementById('attemptsLeft');
+const inputMessage = document.getElementById('inputMessage');
+
+const history = document.getElementById('history');
+const historyCount = document.getElementById('historyCount');
+
+const startGameButton = document.getElementById('startGame');
+const newGameButton = document.getElementById('newGame');
+
+const resultTitle = document.getElementById('resultTitle');
+const resultDescription = document.getElementById('resultDescription');
+const resultIcon = document.getElementById('resultIcon');
+const revealedCode = document.getElementById('revealedCode');
+const roundPoints = document.getElementById('roundPoints');
 
 
-/* Game Variables */
+/* GAME SETTINGS */
 
+const MAX_ATTEMPTS = 8;
+const MAX_TIME = 90;
+
+let secretCode = '';
 let score = 0;
-let timeLeft = 30;
+let timeLeft = MAX_TIME;
+let attempts = 0;
+
 let gameActive = false;
 let timerInterval = null;
-let moveTimeout = null;
 
-let bestScore = Number(localStorage.getItem('xaviBestScore')) || 0;
+let bestScore = Number(localStorage.getItem('xamploreCodeBest')) || 0;
 
-bestDisplay.textContent = bestScore;
+bestScoreDisplay.textContent = bestScore;
 
 
-/* Move Xavi */
+/* GENERATE SECRET CODE */
 
-function moveXavi() {
+function generateCode() {
 
-    if (!gameActive) return;
+    let digits = [];
 
-    const arenaWidth = arena.clientWidth;
-    const arenaHeight = arena.clientHeight;
+    while (digits.length < 4) {
 
-    const targetWidth = target.offsetWidth;
-    const targetHeight = target.offsetHeight;
+        const digit = Math.floor(Math.random() * 10).toString();
 
-    const maxX = arenaWidth - targetWidth;
-    const maxY = arenaHeight - targetHeight;
+        if (digits.includes(digit)) continue;
 
-    const x = Math.random() * maxX;
-    const y = Math.random() * maxY;
+        if (digits.length === 0 && digit === '0') continue;
 
-    target.style.left = x + 'px';
-    target.style.top = y + 'px';
+        digits.push(digit);
+
+    }
+
+    return digits.join('');
 
 }
 
 
-/* Catch Xavi */
+/* UPDATE TIMER */
 
-target.addEventListener('click', function(e) {
+function updateTimer() {
 
-    e.stopPropagation();
+    timerDisplay.textContent = timeLeft;
 
-    if (!gameActive) return;
+    const percentage = (timeLeft / MAX_TIME) * 100;
 
-    score++;
+    timerBar.style.width = percentage + '%';
 
-    scoreDisplay.textContent = score;
+    if (timeLeft <= 20) {
+        timerDisplay.classList.add('text-red-600');
+        timerDisplay.classList.remove('text-gray-800');
+        timerBar.style.background = '#dc2626';
+    } else {
+        timerDisplay.classList.remove('text-red-600');
+        timerDisplay.classList.add('text-gray-800');
+        timerBar.style.background = '#059669';
+    }
 
-    target.classList.remove('pop');
-
-    void target.offsetWidth;
-
-    target.classList.add('pop');
-
-    gameStatus.textContent = 'Nice catch! But Xavi is getting faster...';
-
-    moveXavi();
-
-});
+}
 
 
-/* Start Game */
+/* START GAME */
 
 function startGame() {
 
     clearInterval(timerInterval);
-    clearTimeout(moveTimeout);
+
+    secretCode = generateCode();
 
     score = 0;
-    timeLeft = 30;
+    attempts = 0;
+    timeLeft = MAX_TIME;
 
     gameActive = true;
 
     scoreDisplay.textContent = score;
-    timerDisplay.textContent = timeLeft;
+    attemptsLeft.textContent = MAX_ATTEMPTS;
+    historyCount.textContent = '0 / ' + MAX_ATTEMPTS + ' attempts';
 
-    gameMessage.classList.add('hidden');
-    target.classList.remove('hidden-target');
+    history.innerHTML = `
+        <div id="emptyHistory" class="text-center text-xs text-gray-400 py-5 border border-dashed border-gray-200 rounded-xl">
+            Your guesses will appear here.
+        </div>
+    `;
 
-    startBtn.disabled = true;
-    startBtn.textContent = 'Game in Progress...';
+    inputMessage.textContent = '';
 
-    gameStatus.textContent = 'Catch Xavi! The clock is ticking.';
+    codeInput.value = '';
+    codeInput.disabled = false;
 
-    moveXavi();
+    submitGuess.disabled = false;
+
+    gameIntro.classList.add('hidden');
+    gameResult.classList.add('hidden');
+    gameArea.classList.remove('hidden');
+
+    startGameButton.classList.add('hidden');
+
+    newGameButton.classList.add('hidden');
+
+    updateTimer();
+
+    codeInput.focus();
 
     timerInterval = setInterval(function() {
 
+        if (!gameActive) return;
+
         timeLeft--;
 
-        timerDisplay.textContent = timeLeft;
+        updateTimer();
 
         if (timeLeft <= 0) {
-            endGame();
+
+            finishGame(false, 'Time ran out. The code remained uncracked.');
+
         }
 
     }, 1000);
@@ -616,65 +889,282 @@ function startGame() {
 }
 
 
-/* End Game */
+/* VALIDATE GUESS */
 
-function endGame() {
+function validateGuess(guess) {
+
+    if (!/^\d{4}$/.test(guess)) {
+        return 'Enter exactly four digits.';
+    }
+
+    if (new Set(guess).size !== 4) {
+        return 'All four digits must be unique.';
+    }
+
+    return '';
+
+}
+
+
+/* CALCULATE CLUES */
+
+function calculateClues(guess) {
+
+    let correctPosition = 0;
+    let wrongPosition = 0;
+
+    for (let i = 0; i < 4; i++) {
+
+        if (guess[i] === secretCode[i]) {
+
+            correctPosition++;
+
+        } else if (secretCode.includes(guess[i])) {
+
+            wrongPosition++;
+
+        }
+
+    }
+
+    return {
+        correctPosition,
+        wrongPosition
+    };
+
+}
+
+
+/* DISPLAY ATTEMPT */
+
+function addHistory(guess, clues) {
+
+    const empty = document.getElementById('emptyHistory');
+
+    if (empty) {
+        empty.remove();
+    }
+
+    const row = document.createElement('div');
+
+    row.className = 'history-row';
+
+    const left = document.createElement('div');
+
+    left.className = 'flex flex-col';
+
+    const guessLabel = document.createElement('span');
+
+    guessLabel.className = 'text-xs text-gray-400 font-semibold mb-1';
+
+    guessLabel.textContent = 'ATTEMPT ' + attempts;
+
+    const guessCode = document.createElement('span');
+
+    guessCode.className = 'history-code';
+
+    guessCode.textContent = guess;
+
+    left.appendChild(guessLabel);
+    left.appendChild(guessCode);
+
+    const right = document.createElement('div');
+
+    right.className = 'history-feedback';
+
+    const correct = document.createElement('p');
+
+    correct.className = 'font-bold text-emerald-600';
+
+    correct.textContent =
+        clues.correctPosition + ' correct position';
+
+    const wrong = document.createElement('p');
+
+    wrong.className = 'font-semibold text-amber-600 mt-1';
+
+    wrong.textContent =
+        clues.wrongPosition + ' wrong position';
+
+    right.appendChild(correct);
+    right.appendChild(wrong);
+
+    row.appendChild(left);
+    row.appendChild(right);
+
+    history.prepend(row);
+
+    historyCount.textContent =
+        attempts + ' / ' + MAX_ATTEMPTS + ' attempts';
+
+}
+
+
+/* SUBMIT GUESS */
+
+function handleGuess() {
+
+    if (!gameActive) return;
+
+    const guess = codeInput.value.trim();
+
+    const error = validateGuess(guess);
+
+    if (error) {
+
+        inputMessage.textContent = error;
+
+        return;
+
+    }
+
+    inputMessage.textContent = '';
+
+    attempts++;
+
+    const clues = calculateClues(guess);
+
+    addHistory(guess, clues);
+
+    attemptsLeft.textContent = MAX_ATTEMPTS - attempts;
+
+    codeInput.value = '';
+
+    if (clues.correctPosition === 4) {
+
+        const points = Math.max(
+            10,
+            100 + (timeLeft * 2) + ((MAX_ATTEMPTS - attempts) * 15)
+        );
+
+        finishGame(true, 'You successfully cracked the code.', points);
+
+        return;
+
+    }
+
+    if (attempts >= MAX_ATTEMPTS) {
+
+        finishGame(false, 'All eight attempts have been exhausted.');
+
+        return;
+
+    }
+
+    if (clues.correctPosition === 0 && clues.wrongPosition === 0) {
+
+        inputMessage.textContent =
+            'None of those digits belong in the secret code.';
+
+    } else {
+
+        inputMessage.textContent =
+            'Clues recorded. Use them carefully.';
+
+    }
+
+    codeInput.focus();
+
+}
+
+
+/* FINISH GAME */
+
+function finishGame(won, message, points = 0) {
+
+    if (!gameActive) return;
 
     gameActive = false;
 
     clearInterval(timerInterval);
-    clearTimeout(moveTimeout);
 
-    target.classList.add('hidden-target');
+    codeInput.disabled = true;
 
-    if (score > bestScore) {
+    submitGuess.disabled = true;
 
-        bestScore = score;
+    gameArea.classList.add('hidden');
 
-        localStorage.setItem('xaviBestScore', bestScore);
+    gameResult.classList.remove('hidden');
 
-        bestDisplay.textContent = bestScore;
+    newGameButton.classList.remove('hidden');
 
-        gameStatus.textContent = '🏆 New personal best! Xavi is impressed.';
+    newGameButton.classList.add('flex');
+
+    startGameButton.classList.add('hidden');
+
+    revealedCode.textContent = secretCode;
+
+    resultDescription.textContent = message;
+
+    if (won) {
+
+        score += points;
+
+        scoreDisplay.textContent = score;
+
+        resultTitle.textContent = 'Code Cracked!';
+
+        resultIcon.setAttribute('data-lucide', 'check-circle-2');
+
+        resultIcon.className =
+            'w-14 h-14 mx-auto text-emerald-600';
+
+        roundPoints.textContent = '+' + points + ' points earned';
+
+        if (score > bestScore) {
+
+            bestScore = score;
+
+            localStorage.setItem('xamploreCodeBest', bestScore);
+
+            bestScoreDisplay.textContent = bestScore;
+
+            resultDescription.textContent =
+                'New personal best. Xavi might actually be impressed.';
+
+        }
 
     } else {
 
-        gameStatus.textContent = 'Time is up! Try again and beat your record.';
+        resultTitle.textContent = 'Challenge Failed';
+
+        resultIcon.setAttribute('data-lucide', 'lock');
+
+        resultIcon.className =
+            'w-14 h-14 mx-auto text-red-500';
+
+        roundPoints.textContent = 'No points earned. Better luck next time.';
 
     }
-
-    let message = '';
-
-    if (score === 0) {
-        message = 'Not even one catch? Xavi is literally standing right there.';
-    } else if (score < 10) {
-        message = 'A decent attempt. Xavi barely broke a sweat.';
-    } else if (score < 20) {
-        message = 'Not bad! You might actually catch something besides an alert.';
-    } else {
-        message = 'IMPRESSIVE! Xavi might need a security system of his own.';
-    }
-
-    gameMessage.innerHTML = `
-        <div class="text-5xl mb-3">🏆</div>
-        <h3 class="font-bold text-2xl text-emerald-800">Time's Up!</h3>
-        <p class="text-lg font-bold text-emerald-600 mt-2">${score} catches</p>
-        <p class="text-sm text-gray-500 mt-2">${message}</p>
-    `;
-
-    gameMessage.classList.remove('hidden');
-
-    startBtn.disabled = false;
-    startBtn.innerHTML = '<i data-lucide="refresh-cw" class="w-4 h-4"></i> Play Again';
 
     lucide.createIcons();
 
 }
 
 
-/* Start Button */
+/* EVENT LISTENERS */
 
-startBtn.addEventListener('click', startGame);
+startGameButton.addEventListener('click', startGame);
+
+newGameButton.addEventListener('click', startGame);
+
+submitGuess.addEventListener('click', handleGuess);
+
+codeInput.addEventListener('keydown', function(event) {
+
+    if (event.key === 'Enter') {
+
+        handleGuess();
+
+    }
+
+});
+
+codeInput.addEventListener('input', function() {
+
+    this.value = this.value.replace(/\D/g, '').slice(0, 4);
+
+});
 
 </script>
 
